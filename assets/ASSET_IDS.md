@@ -1,0 +1,15 @@
+# Uploaded assets (Barnyard Bluff)
+
+Game: Barnyard Bluff, universe 10775398170, root place 134678848848853, owner user 10009139984, visibility PRIVATE.
+Uploaded by Claude Code through the Studio MCP (Open Cloud Assets API, type Image) on 2026-11-08. All approved by moderation.
+In the place they live in `ReplicatedStorage/Shared/AssetIds` and as MaterialVariants `BB_<Name>` in MaterialService.
+
+| Name | Asset id | Source file (1024 px) | Original | MaterialVariant (base, studs per tile) | Used on |
+|---|---|---|---|---|---|
+| Grass | 82231827536438 | textures/grass.png | Seamless Clover Meadow with Daisies.png | BB_Grass (Grass, 16, organic) | farm ground |
+| DirtPath | 85881999680946 | textures/dirt_path.png | Cartoon Dirt Ground with Grass and Pebbles.png | BB_DirtPath (Ground, 10, organic) | paths |
+| Mud | 71112706725030 | textures/mud.png | Glossy Mud, Puddles, and Grass.png | BB_Mud (Mud, 12, organic) | pig mud patch |
+| Straw | 92148543442884 | textures/straw.png | Layered Golden Straw Texture.png | BB_Straw (Fabric, 6, organic) | hay bales, haystacks, lobby bales |
+| BarnPlanks | 134466906243471 | textures/barn_planks.png | Rustic Red Barn Wood Planks.png | BB_BarnPlanks (WoodPlanks, 8, regular) | barn walls and gables, coop roof |
+| Cobblestone | 125679239917479 | textures/cobblestone.png | Mossy Cobblestone Path Texture.png | BB_Cobblestone (Cobblestone, 8, regular) | barn floor, seeker pen floor |
+| PondWater | 80638734816711 | textures/pond_water.png | Sunlit Lily Pond Waters.png | BB_PondWater (Plastic, 18, organic) | pond (lily pad parts removed) |
