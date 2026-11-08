@@ -5,7 +5,7 @@
   1. Animal and character sheets: reference for Claude Code when it builds Part-based models, and input for an image-to-3D service (Meshy, Tripo or similar: export GLB/FBX, low-poly, under ~10k triangles). Import the result with Studio's 3D Importer into ServerStorage/Animals, then tell Claude Code "replace placeholder <species> with model <name>" (stage 11).
   2. Seamless textures: import via Asset Manager, Claude Code applies them to map surfaces.
   3. UI icons: import via Asset Manager, Claude Code wires the asset ids into the UI and AnimalCatalog.
-- Uploading images/models into Roblox is done by hand in Studio; Claude Code then works with the resulting asset ids.
+- We drop finished images into `assets/incoming/` (any clear file names). Claude Code uploads them to Roblox itself through the Studio MCP and wires the resulting asset ids in (allowed by us on 2026-11-08). We do not upload by hand.
 - Generate each image in a separate request, always starting with the same style block so everything matches.
 
 ## Style block (paste at the start of every prompt)

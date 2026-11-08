@@ -15,6 +15,7 @@
 7. Never delete or replace existing objects/scripts we made by hand without asking first.
 8. Do not build anything marked "design only" until we explicitly approve it.
 9. After each stage, update the "Progress" section at the bottom of this file.
+10. Assets: we put images into `assets/incoming/`. You may upload them to Roblox yourself through the Studio MCP and wire the asset ids in (allowed 2026-11-08). This permission covers our own images only; publishing the game stays forbidden.
 
 ## Core rules
 - Flow: Lobby -> map vote -> role assignment -> Hide phase -> Seek phase -> round end + scores -> Lobby.
