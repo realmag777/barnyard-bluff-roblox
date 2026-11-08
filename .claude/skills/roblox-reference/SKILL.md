@@ -95,6 +95,13 @@ Source: 7 GitHub skill repos read as text in `quarantine/` (Windows Defender: no
 - Server-driven NPC rigs: `SetNetworkOwner(nil)` on their root parts so the server moves them smoothly (not a security measure by itself).
 - Pathfinding: recompute on `Blocked` with a bounded retry; `PathfindingModifier` regions for costs (mud, pond); stagger brain ticks across frames.
 
+**Lessons from our own play tests (stages 6-7)**
+- When the server sets `player.Character` to a new model, the default camera keeps following the old (deleted) humanoid: set `Workspace.CurrentCamera.CameraSubject` on the client in `CharacterAdded`.
+- `player.CharacterAdded` fires deferred on the server: code that runs right after `player.Character = model` must not wait for it (keep your own reference to the new model).
+- `user_mouse_input` x/y are GUI coordinates (without the 58 px top bar inset); `WorldToViewportPoint` / `GetMouseLocation` include it — subtract `GuiService:GetGuiInset().Y` when aiming test clicks.
+- Anchoring a part from the Client datamodel does not replicate: freeze test targets on the Server. Clients see server-moved NPCs slightly late, so hit checks need a small tolerance (our Blaster Spherecast).
+- Automated checks (roles, positions, counts) do not catch camera or view problems: always also look through the player's eyes with `screen_capture` during a real Test session.
+
 **Testing**
 - Multiplayer behaviour needs **Server & Clients with at least 2 clients**; read Output for both the server and each client.
 - Remove debug parts and test scripts after experiments.
