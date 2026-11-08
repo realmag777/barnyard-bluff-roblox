@@ -27,7 +27,17 @@ Wired in `ReplicatedStorage/Shared/AnimalCatalog` (IconId per species).
 | Goat | 93091453263833 | icons/animal_goat.png | Cheerful Glossy Goat Mascot.png |
 | Duck | 94823195263976 | icons/animal_duck.png | Cheerful White Duck Mascot.png |
 
-## Generated 3D models (stage 11, 2026-11-08)
+## Tripo models from our own pictures (stage 11 rework, 2026-11-08) — the good ones
+
+Made with `tools/tripo.mjs` (Tripo API v3, key in `.env`), files in `assets/models/<species>/`.
+
+| Species | Source picture | Tripo task | Roblox Model asset | Rig in the place | Credits |
+|---|---|---|---|---|---|
+| Pig | incoming/Cute Pink Pig Mascot Render.png | image_to_model 80357602-4b40-413a-a846-0c8529b61b42 (v3.1, standard texture, 15k faces) | 137208548617906 (GLB, one MeshPart + SurfaceAppearance) | ServerStorage/Animals/PigTripo (MeshRigBuilder.BuildSingleMesh, JointRole "Whole") | 30 |
+
+Tried and not used: Tripo auto-rig of the pig (task f17ef207..., 25 credits, asset 75156729342260): only 3 legs got bones, and the FBX import put the colour map into NormalMap (blotchy). Studio `segment_mesh` on the pig tore holes at the seams.
+
+## Generated 3D models (stage 11, 2026-11-08) — Roblox text-to-mesh, looked worse, replaced species by species
 
 Made with Roblox Studio's built-in AI mesh generator (`generate_mesh` through the Studio MCP, prompts from ASSET_PROMPTS.md, explicit parts), published by Studio to our account.
 Raw generations: `ServerStorage/Tools/GeneratedMeshes/Gen<Name>` (attribute `Prompt`); rigged versions built by `ServerStorage/Tools/MeshRigBuilder`:
