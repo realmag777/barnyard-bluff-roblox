@@ -2,3 +2,4 @@
 *.rbxl.lock
 docs/creator-docs/
 quarantine/
+.env
