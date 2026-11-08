@@ -1,0 +1,72 @@
+---
+name: roblox-reference
+description: Up-to-date Roblox reference for Barnyard Bluff — where the official docs live locally, how to look up any API, current Studio UI (where Output, Play modes, Server & Clients are), current vs deprecated APIs, and Roblox's built-in MCP skills. Use before telling the user where something is in Studio, before writing Luau that touches an API you have not checked this session, and when planning a stage.
+---
+
+# Roblox reference (checked 2026-11-08)
+
+Rule: never answer "where is X in Studio" or "how does API Y work" from memory. Check here first, then the local docs, then `http_get`. Studio's UI changed in 2025-2026 and old instructions (View → Output, Test tab → Clients and Servers) are wrong now.
+
+## 1. Where to look things up
+
+1. **Local copy of the official docs** (Roblox/creator-docs, commit `ccc2b01`, 2026-11-07, CC-BY-4.0), git-ignored:
+   `docs/creator-docs/content/en-us/` — 1049 guides (`*.md`) and the full Engine API reference (`reference/engine/{classes,datatypes,enums,globals,libraries}/*.yaml`).
+   - Grep for an API: `grep -rn "PathfindingService" docs/creator-docs/content/en-us --include=*.md`
+   - Class reference: `docs/creator-docs/content/en-us/reference/engine/classes/<ClassName>.yaml` (look for `deprecation_message` and `tags: [Deprecated]`).
+   - Refresh: `git -C docs/creator-docs pull` (sparse checkout: text only, no images).
+2. **Live docs through the Studio MCP**: `http_get` with `https://create.roblox.com/docs/reference/engine/classes/<Class>.md` (add `query` to fetch only matching parts). Indexes: `.../docs/llms.txt`, `.../docs/reference/engine/llms.txt`, deprecated list `.../docs/reference/engine/deprecated.md`.
+3. **Roblox's own MCP skills**: `list_skills`, then `skill <name>`. Useful for us:
+   - `rbx-unit-test` — built-in test harness for ModuleScripts (`ServerStorage/UnitTest/RunUnitTest`, cases `<Module>_Test` in `ServerStorage/UnitTest/Cases`, run in Play on the Server datamodel). Test the contract, not the implementation.
+   - `rbx-debug` — breakpoints and thread inspection via MCP.
+   - `rbx-docs-search` — how to use `http_get`.
+   - `rbx-network-simulator` — lag/packet loss for testing blaster hits.
+   - `rbx-perf-profiling`, `rbx-scene-analysis` — when 20+ brains get slow.
+   - `rbx-configs-experimentation` (ConfigService) — NOT for us: needs a published experience; we are local-only, so our tunables stay in `ReplicatedStorage/Shared/Config`.
+   - `rbx-open-cloud-usage`, `rbx-permissions`, `rbx-import-asset`, `rbx-instrument-analytics` — touch Open Cloud / publishing; do not use without the user's explicit OK (project rule: local only, never publish).
+
+## 2. Studio UI today (tell the user exactly this)
+
+- **Output**: menu **Window → Output**, or the **Script** tab toolbar. Not under View. Clear: Ctrl+K. Filters for Client/Server; options to show timestamp/context/source.
+- **Explorer / Properties / Toolbox / Asset Manager**: **Window** menu or **Home** tab.
+- **Command Bar**: **Script** tab or **Window → Script**; Ctrl+9.
+- Ribbon tabs: Home, Avatar, UI, Script, Model, Plugins (+ custom tabs). The row with tabs and Play controls is the "mezzanine".
+- **Playtesting**: pick a mode in the dropdown next to the **Play** button, then press Play. Modes: **Test** (F5, your avatar at the SpawnLocation — the old "Play"), **Test Here** (avatar in front of the camera), **Run** (F8, no avatar), **Server & Clients** (F7). **Stop** = Shift+F5. During a solo test the **Client / Server** toggle switches which side you look at.
+  - Multi-client test = **Server & Clients** in that dropdown, choose the number of clients (1–8), Play. Finish with **End Session**. (Old name "Test > Clients and Servers" is outdated.)
+  - **Team Test** = collaborative test, not needed by us.
+- **Beta features**: File → Beta Features.
+- Studio MCP status shows as "MCP · N" in the bottom-right corner of Studio.
+
+## 3. Studio MCP tools (what I can do directly)
+
+Scripts: `script_read`, `multi_edit` (also creates scripts, needs className), `script_search`, `script_grep`.
+Tree: `search_game_tree`, `inspect_instance`. Code: `execute_luau` (Edit / Server / Client datamodel; split heavy work, `task.wait()` per chunk).
+Play: `get_studio_state`, `start_stop_play`, `get_console_output`, `screen_capture`.
+Input simulation: `character_navigation`, `user_keyboard_input`, `user_mouse_input` — use them to test controls (T taunt, LMB shoot) myself before asking the user.
+Generation (costs nothing locally but creates assets): `generate_procedural_model` (part-built models from a prompt — candidate for stage 1 placeholders), `generate_mesh`, `generate_material`, `generate_texture`.
+Every call needs `studio_id` from `list_roblox_studios`.
+
+## 4. Current APIs vs outdated ones
+
+| Use | Not |
+|---|---|
+| `task.wait`, `task.spawn`, `task.delay`, `task.defer` | `wait`, `spawn`, `delay` (deprecated) |
+| `TextChatService` | legacy `Chat` service (deprecated) |
+| Audio objects: `AudioPlayer` + `AudioEmitter` (positional) / `AudioListener`, wired with `Wire` | `Sound`, `SoundGroup`, `SoundEffect` (now "discouraged") — still works; decide at stage 8 |
+| `workspace:Raycast(origin, direction, RaycastParams)` | `FindPartOnRay*` (deprecated) |
+| `Humanoid:MoveTo`, `PathfindingService:CreatePath():ComputeAsync()` | — still current |
+| `leaderstats` folder under Player for session scores | — still current |
+| Input: `ContextActionService` / `UserInputService` still work; the **Input Action System** (`InputContext` → `InputAction` → `InputBinding`, in `ReplicatedStorage/Inputs`, `PlayContext` with Priority 2000 + Sink) is the new cross-device way, out of beta (only `InputActionLabel` and the Input Action Manager tool are beta) | — |
+
+Check anything else in `reference/engine/classes/<Class>.yaml` before use.
+
+## 5. New systems and our decisions
+
+- **Server Authority model** (`projects/server-authority/`): `Workspace.AuthorityMode = Server` turns on prediction/rollback netcode (needs NextGenerationReplication, Input Action System for player scripts, Deferred signals, fixed simulation, StreamingEnabled). Built for competitive shooters. **Decision: not now.** Our design is classic server-authoritative (server validates RemoteEvents). Revisit only if blaster hits feel laggy; ask the user first, it changes many Workspace settings.
+- **Character Controller Library** (CCL, beta, `characters/character-controller-library/`): replaces Humanoid state machines with attribute-driven abilities. **Decision: no** — beta, and CLAUDE.md requires Humanoid + HumanoidRootPart rigs so MoveTo/Pathfinding work for NPCs, bots and players alike.
+- **Input Action System**: **candidate for stage 7–8** (LMB shoot, T taunt) because bindings work on keyboard, gamepad and touch. Propose it to the user at that stage; client still sends requests through our RemoteEvents, server validates.
+- **StudioTestService** (`studio/testing-modes.md`, "Scripted testing"): start a server with up to 8 simulated clients, add players mid-session, trigger disconnects — exactly what stages 4–5 need to test join/leave. Plus `UserInputService:CreateVirtualInput()` for simulated input.
+- **ConfigService / Experience Configs**: needs publishing — not for us.
+
+## 6. Project rules that sit on top of this
+
+Local only, never publish; one stage at a time; comments in English, talk to the user in Russian; all tunables in `ReplicatedStorage/Shared/Config`. Full rules: `CLAUDE.md`.

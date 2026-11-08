@@ -1,2 +1,4 @@
 *.lock
 *.rbxl.lock
+docs/creator-docs/
+quarantine/

@@ -7,7 +7,7 @@
 
 ## Working rules for Claude Code
 1. Use the Roblox Studio MCP tools. Studio must be open with this place loaded; if the MCP connection is missing, stop and tell us.
-2. Work strictly one stage at a time (see "Stages"). At the end of each stage: stop, list exactly what we should test (Play, or Test > Clients and Servers with N clients), and wait for our OK.
+2. Work strictly one stage at a time (see "Stages"). At the end of each stage: stop, list exactly what we should test (Play dropdown: Test (F5), or Server & Clients with N clients (F7)). Before telling us where anything is in Studio, check the project skill `roblox-reference` (Studio UI changed in 2025-2026), and wait for our OK.
 3. We are learning Luau. After each stage, explain in plain language what each new script does and why it lives where it lives.
 4. Code comments in English. Clear names, small ModuleScripts, no clever one-liners.
 5. Server-authoritative: the server decides roles, hits, conversions, timers, scores. Clients only send input requests through RemoteEvents, and the server validates them.
