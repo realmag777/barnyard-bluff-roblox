@@ -1,0 +1,115 @@
+# Barnyard Bluff — learning clone of Roblox "Animal Hide and Seek"
+
+## Context
+- Father and daughter learning Roblox development together. Local only: never publish, never touch settings that affect publishing.
+- Reference game: Roblox "Animal Hide and Seek". We copy it as closely as practical so it serves as a benchmark for our own version. Our own ideas (e.g. armed chickens) come only after the clone works.
+- There are only two of us. The game must be fully playable with 2 humans + bots, 1 human + bots, and 0 humans (bot-only rounds). Real players may join or leave at any moment.
+
+## Working rules for Claude Code
+1. Use the Roblox Studio MCP tools. Studio must be open with this place loaded; if the MCP connection is missing, stop and tell us.
+2. Work strictly one stage at a time (see "Stages"). At the end of each stage: stop, list exactly what we should test (Play, or Test > Clients and Servers with N clients), and wait for our OK.
+3. We are learning Luau. After each stage, explain in plain language what each new script does and why it lives where it lives.
+4. Code comments in English. Clear names, small ModuleScripts, no clever one-liners.
+5. Server-authoritative: the server decides roles, hits, conversions, timers, scores. Clients only send input requests through RemoteEvents, and the server validates them.
+6. Every tunable number (timers, speeds, ranges, cooldowns, bot difficulty, herd sizes, participant counts) lives in ReplicatedStorage/Shared/Config. No magic numbers in logic.
+7. Never delete or replace existing objects/scripts we made by hand without asking first.
+8. Do not build anything marked "design only" until we explicitly approve it.
+9. After each stage, update the "Progress" section at the bottom of this file.
+
+## Core rules
+- Flow: Lobby -> map vote -> role assignment -> Hide phase -> Seek phase -> round end + scores -> Lobby.
+- Roles at round start: exactly 1 seeker, picked at random among all participants (humans and bots). Everyone else is a hider.
+- Config.HumanRolePreference: "Random" (default), "PreferSeeker" (the starting seeker is always a human if any human is present), "PreferHider" (the starting seeker is always a bot if any bot is present).
+- Hiders pick an animal disguise: chicken, pig, sheep, cow, goat, duck. Their character becomes that animal model. The map holds herds of NPC animals of the same species that wander and graze.
+- Hide phase (30 s): the seeker is locked in a pen with the screen blacked out.
+- Seek phase (4 min): seekers have a blaster (left mouse button, short range, cooldown).
+- Conversion: a hider that gets shot is caught and immediately becomes a seeker. It respawns at the seeker spawn as a farmer with a blaster and hunts the remaining hiders. This works the same for humans and bots (a converted bot switches from its hider brain to its seeker brain).
+- Mistakes: hitting an NPC animal costs that seeker health (our rule, tunable). At 0 health that seeker is stunned for a few seconds and its health refills (tunable); the round goes on.
+- Taunt (T key): hider plays a funny animal sound with a small particle burst, earns points, has a cooldown. Reveals position by sound only.
+- Win: seekers win when no hiders are left. Hiders win if at least one hider survives the timer.
+- Points (leaderstats): survive round, taunt, catch a hider (points go to the seeker who shot). No shop yet.
+- Joining and leaving:
+  - A human who joins during a round waits as a spectator until the next round (Config.MidRoundJoin = "Spectate"; alternative "JoinAsSeeker" for later testing).
+  - At each round start, bots fill the missing slots up to Config.TargetParticipants (default 8). When a human joins, one bot slot is freed at the next round start.
+  - If the last seeker leaves mid-round, a random remaining hider becomes the seeker. If the last hider leaves, seekers win.
+- Controls: WASD move, Space jump, LMB shoot (seeker), T taunt (hider), mouse camera.
+
+## Architecture (must be in place from the start)
+
+### Participants, not Players
+- ParticipantService is the only place that knows about the Players service.
+- A Participant = { Id, DisplayName, Kind = "Player" | "Bot", Character, Role = "Seeker" | "Hider" | "Spectator", Species, Alive, Health, Score, BrainName }.
+- Real players and bots register the same way. Round, role, conversion, scoring, hit and UI logic only ever work with Participants.
+- Bots get friendly generated names and look like normal participants in the scoreboard (with a small bot tag).
+
+### Roles as data
+- RoleService owns role changes: AssignStartingRoles(), Convert(participant, "Seeker"), MakeSpectator(participant).
+- Every role change fires one signal (RoleChanged). Character swap, abilities, UI and brain swap all react to that signal, so conversion is one call and nothing else needs to know about it.
+
+### One action API for humans and bots
+- ActionService is the single entry point for anything a participant can do: MoveTo, Jump, ChooseDisguise, UseAbility(abilityName, params).
+- Human input arrives via RemoteEvents and is routed into ActionService after validation.
+- Bot brains call the same ActionService. A bot can do exactly what a human can and nothing more (same cooldowns, same ranges, same aim rules).
+
+### Abilities
+- AbilityService + one ModuleScript per ability (Blaster, Taunt for now). Each ability declares: who may use it (role/species), cooldown, server validation, effect.
+- New ideas later (e.g. a chicken with an egg launcher) must be addable as a new ability module plus a Config entry, without touching round logic.
+
+### Brains
+- Every controlled entity has a Brain: herd NPC animals, bot hiders, bot seekers.
+- Brain interface: Brain.new(entity, params), Brain:Tick(perception, dt) -> intent, Brain:OnEvent(event) for things like "I was converted", "shot missed", "heard taunt", Brain:Destroy().
+- An intent is executed through ActionService. Brains never move parts or change state directly.
+- PerceptionService builds what an entity may legitimately know: raycast line of sight within a view cone and range, hearing of taunts/shots/footsteps within a radius, own role, health, round phase and time left. No wallhacks, no reading hidden server state.
+- BrainRegistry maps brain names to modules, so any entity's brain can be swapped through Config (per role, per bot, or per difficulty).
+- Built-in brains (local, rule-based):
+  - HerdAnimalBrain: wander inside its zone, graze/idle pauses, loose flocking with its herd, species-specific timing, short flee when a seeker or a shot is near.
+  - BotHiderBrain: picks the species with the biggest herd on the map, picks a hiding spot by scoring (cover, distance from seekers, closeness to own herd), imitates nearby NPCs' rhythm (moves when they move, pauses when they pause), taunts only when no seeker is near, flees and re-hides when clearly spotted.
+  - BotSeekerBrain: sweeps the map along waypoints, keeps a suspicion score per visible animal (moves against the herd rhythm, jumps, strays from its herd, taunt heard nearby), shoots only when suspicion passes a threshold and the target is in range, raises its threshold after a mistaken shot. Several bot seekers split the map between them instead of all chasing the same spot.
+- Difficulty knobs in Config: reaction time, aim error, suspicion threshold, how well hiders imitate the herd.
+- Brain ticks run at a fixed low rate (e.g. 5 Hz) and are spread across frames so 20+ entities stay cheap.
+
+### AI agent brains (design only — do not build until we approve)
+Goal: later, each bot can be an LLM agent (DeepSeek or Qwen through their HTTP APIs), built the way agent frameworks like Hermes or OpenClaw work: an agent loop with observations, tools, and memory.
+Leave these hooks now so this drops in without rewriting anything:
+- AgentBrain is just another Brain module registered in BrainRegistry. Switching a bot to it is a Config change.
+- Two layers, because an LLM answers in seconds, not milliseconds:
+  - Planner (LLM, every 3-10 s or on important events): receives a compact text/JSON observation and returns a high-level decision via tool calls.
+  - Executor (local Luau, every tick): carries out the current plan using the same movement and aiming code as the rule-based brains. If the LLM is slow, fails or returns garbage, the executor keeps going and falls back to the rule-based brain.
+- Tools the agent may call map one-to-one onto ActionService intents, for example: choose_disguise(species), go_to_spot(spot_id), follow_herd(herd_id), stay_still(seconds), taunt(), flee(), patrol_area(area_id), inspect(animal_id), shoot(animal_id). Spots, herds and areas have stable ids so the LLM never handles raw coordinates.
+- Observation builder: turns PerceptionService output into a short structured summary (role, phase, time left, visible animals with ids and simple behaviour notes, heard sounds, own health, recent events). Keep it small to keep tokens cheap.
+- Per-agent memory: a short rolling log of what happened this round plus an optional persona/strategy text per bot (e.g. "careful chicken", "aggressive farmer").
+- LLMGateway module: one place that knows how to call a model (provider, model name, timeout, rate limit per agent, total budget per round). Never hardcode API keys in scripts. When we reach this stage, first report the options for keeping the key out of the place file and for calling the API from a Studio play session (HttpService enabled, Roblox Secrets, or a small local proxy) and which ones actually work locally.
+- Logging: every planner call logs observation size, latency, chosen tool and outcome, so we can compare agent bots with rule-based bots in benchmark mode.
+
+### Animals catalog
+- AnimalCatalog (Shared) describes each species: model name, size, walk speed, herd size range, idle timings, sound ids, icon id.
+- All animal models share one structure: Humanoid + HumanoidRootPart as PrimaryPart, so MoveTo/PathfindingService work the same for NPCs, bots and disguised players.
+- Placeholder models are built from Parts first. Swapping in real meshes later must only change the model in ServerStorage/Animals and the catalog entry, nothing else.
+- Seekers use a farmer model. Several farmer color variants exist so multiple seekers are easy to tell apart.
+
+### Folder layout
+- ServerScriptService/Server/Main (bootstrap only)
+- ServerScriptService/Services/* (ParticipantService, RoundService, RoleService, ActionService, AbilityService, PerceptionService, BrainService, ScoreService, MapService)
+- ServerStorage/Brains/* (HerdAnimalBrain, BotHiderBrain, BotSeekerBrain, later AgentBrain), ServerStorage/Agent/* (later: LLMGateway, ObservationBuilder, AgentTools, AgentMemory)
+- ServerStorage/Abilities/*, ServerStorage/Animals/*, ServerStorage/Characters/* (farmer variants), ServerStorage/Maps/*
+- ReplicatedStorage/Shared/* (Config, AnimalCatalog, Types), ReplicatedStorage/Remotes/*
+- StarterPlayer/StarterPlayerScripts/Client/* (input, camera, UI controllers)
+- StarterGui/* (UI)
+
+## Stages
+0. Setup check: confirm MCP works, create the folder layout, Config, AnimalCatalog skeleton, Types, Remotes. Nothing playable yet.
+1. Placeholder models: six part-built animals with clearly different silhouettes and colors plus a part-built farmer with 4 color variants, consistent rig structure, simple procedural walk bob and idle "grazing" motion in code.
+2. Test farm map: fenced fields, barn, haystacks, trees, bushes, pond, mud patch, lobby platform, seeker pen, seeker respawn point, named herd zones, named hiding spots, patrol areas (ids ready for brains and later for agents). Keep it small enough to test quickly.
+3. Herds: spawn herds per zone from Config, HerdAnimalBrain running. Test: herds look alive and natural for 2 minutes.
+4. Participants and bots: ParticipantService, bot fill to TargetParticipants, human join/leave handling, bots spawn as plain characters in the lobby.
+5. Round loop and roles: lobby wait, map vote (one map now, system ready for more), RoleService with HumanRolePreference, Hide phase, Seek phase, end and scoring, back to lobby, mid-round join/leave rules. Must run with 2 humans + bots, 1 human + bots, and 0 humans.
+6. Disguise: hider picks an animal (UI with six buttons), character becomes the animal model, camera adjusts to its size. Bots choose through their brain.
+7. Seeker kit and conversion: pen + blackout during Hide phase, Blaster ability with server raycast, hit NPC -> health penalty and stun, hit hider -> conversion to seeker (respawn as farmer variant with blaster), hit effects and sounds.
+8. Taunt ability, HUDs (timer and phase for all; hiders left, seekers count and own health for seekers; own score), end-of-round results screen.
+9. Rule-based bot brains: PerceptionService, BotHiderBrain, BotSeekerBrain (incl. map splitting between several seekers), brain swap on conversion, difficulty knobs. A human should be able to play as starting seeker against bot hiders and as hider against bot seekers.
+10. Benchmark mode: bot-only rounds (Config.BotOnly = true), run 20 rounds, print a summary table: seeker win rate, average time to first catch and to last catch, mistaken shots per round, taunts per round, how many hiders survived. This is our measuring stick for every later change.
+11. Asset swap: we import meshes/textures/icons made from ASSET_PROMPTS.md; you replace placeholders through the catalog and wire icons into the UI.
+12. Design only, then build after approval: AgentBrain (LLM agents via DeepSeek/Qwen), our own extensions such as armed chickens.
+
+## Progress
+- (empty)
