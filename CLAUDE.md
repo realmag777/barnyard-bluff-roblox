@@ -121,3 +121,11 @@ Leave these hooks now so this drops in without rewriting anything:
   - ServerScriptService/Server/Main: setup checks, then loads every ModuleScript in Services and calls Init() then Start().
   - StarterPlayerScripts/Client/ClientMain: checks the client sees Shared and Remotes.
   - Verified with Play: server prints "6 species, 0 services, difficulty Normal", client prints "7/7 remotes visible".
+- Stage 1 (2026-11-08) done, waiting for OK. Created:
+  - ServerStorage/Animals: Chicken, Duck, Pig, Sheep, Goat, Cow; ServerStorage/Characters: Farmer1 (blue/red, straw hat), Farmer2 (green/yellow, cap), Farmer3 (brown/blue, wide straw hat with red band), Farmer4 (orange/white, beanie). All built from Parts.
+  - Rig convention (every model): Model.PrimaryPart = HumanoidRootPart (invisible, the only collider and the only part with mass); Humanoid (R15 rig type, HipHeight = ground to root bottom, no name/health display, RequiresNeck off); Body attached to root by Motor6D "BodyJoint"; Head attached to Body by "NeckJoint"; legs attached to the root ("<Leg>Joint"), farmer arms to Body; decorations welded. Motor6D attributes JointRole (Body/Neck/Leg/Arm) and GaitPhase (0 / 0.5); model attributes Kind, Species or Variant, MotionStyle (Graze/Peck/Upright), RigVersion = 1; CollectionService tag "ProceduralRig". Real meshes later only need the same names/attributes.
+  - ReplicatedStorage/Shared/ProceduralMotion: pure animation math (step cycle, body bob, breathing, grazing/pecking head). Numbers in Config.Animation.
+  - StarterPlayerScripts/Client/RigAnimationController: animates every "ProceduralRig" on the client via Motor6D.Transform (PreSimulation). ClientMain now starts every controller module in the Client folder.
+  - ServerScriptService/Services/ShowcaseService: debug stand (Config.Debug.ModelShowcase = true) that spawns every animal and farmer on the baseplate and walks them back and forth. Turn it off once the map exists.
+  - AnimalCatalog.Size updated to the measured model sizes.
+  - Verified with Play: models stand at the right height, walk at catalog speeds, legs swing ±30°, chickens peck; no errors in Output.
