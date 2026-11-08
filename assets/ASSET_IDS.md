@@ -32,3 +32,10 @@ Wired in `ReplicatedStorage/Shared/AnimalCatalog` (IconId per species).
 | Name | Asset id | Source file | Original |
 |---|---|---|---|
 | Crosshair | 111996872766095 | icons/crosshair.png (faint speckles removed) | Soft 3D White Crosshair Reticle.png |
+| Logo | 89323683175785 | icons/logo.png (1024x512, fake checkerboard background cut out) | Barnyard Bluff Farm Logo.png |
+| Heart | 81763604054899 | icons/hud_heart.png | Glossy Red Heart Icon.png |
+| Hourglass | 129111202268229 | icons/hud_hourglass.png | Golden Hourglass Timer Emblem.png |
+| HiderBadge | 78926654437719 | icons/role_hider.png | Curious Eyes in a Leafy Bush.png |
+| SeekerBadge | 97457247371679 | icons/role_seeker.png | Straw Farmer Hat with Bullseye Target.png |
+| Taunt | 113031401764188 | icons/hud_taunt.png | Glossy Purple Music Chat Bubble.png |
+| Vote | 128445619778900 | icons/hud_vote.png | Map-Themed Ballot Box Icon.png |
