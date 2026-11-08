@@ -1,0 +1,61 @@
+{
+  "size": {
+    "length": 1.0,
+    "width": 0.723842442035675,
+    "height": 0.8147828578948975
+  },
+  "two_legged": false,
+  "legs": {
+    "FrontA": {
+      "a": 0.257168881182975,
+      "b": 0.2178779645803127,
+      "r": 0.08121923814613966
+    },
+    "FrontB": {
+      "a": 0.31830694696989403,
+      "b": -0.08094775837184076,
+      "r": 0.08488618447922668
+    },
+    "BackB": {
+      "a": -0.12181481824600122,
+      "b": -0.17454164758085566,
+      "r": 0.09402581133611279
+    },
+    "BackA": {
+      "a": -0.15538347257960658,
+      "b": 0.14226619380971658,
+      "r": 0.09247917566633586
+    }
+  },
+  "leg_top": 0.2851740002632141,
+  "hip": 0.3503566288948059,
+  "knee": 0.14258700013160708,
+  "weighted_vertices": {
+    "Spine": 5141,
+    "LegBackAUpper": 407,
+    "LegBackBUpper": 343,
+    "Head": 1325,
+    "LegFrontAUpper": 303,
+    "LegBackBLower": 511,
+    "LegBackALower": 485,
+    "LegFrontALower": 601,
+    "Tail": 273,
+    "LegFrontBLower": 498,
+    "LegFrontBUpper": 319
+  },
+  "vertices": 8684,
+  "bones": [
+    "Root",
+    "Spine",
+    "Head",
+    "Tail",
+    "LegFrontAUpper",
+    "LegFrontALower",
+    "LegFrontBUpper",
+    "LegFrontBLower",
+    "LegBackBUpper",
+    "LegBackBLower",
+    "LegBackAUpper",
+    "LegBackALower"
+  ]
+}
