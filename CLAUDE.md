@@ -130,3 +130,11 @@ Leave these hooks now so this drops in without rewriting anything:
   - ServerScriptService/Services/ShowcaseService: debug stand (Config.Debug.ModelShowcase = true) that spawns every animal and farmer on the baseplate and walks them back and forth. Turn it off once the map exists.
   - AnimalCatalog.Size updated to the measured model sizes.
   - Verified with Play: models stand at the right height, walk at catalog speeds, legs swing ±30°, chickens peck; no errors in Output.
+- Stage 2 (2026-11-08) done, waiting for OK. Created:
+  - ServerStorage/Maps/TestFarm (160 x 160 studs, ~480 parts, MapId "test_farm"; pivot = ground-top center). Ground (grass, dirt paths, mud patch, pond with sand), Structures (Barn with hay bales and stalls, SeekerPen with roof and PenGate, ChickenCoop), Fences (perimeter with entrance arch, SheepField, CowField, PigPen — fields have gaps as gates), Nature (12 trees incl. orchard, 13 bushes, 3 haystacks, 3 rocks), Boundary (invisible 24-stud walls; EntranceBarrier in the gate gap).
+  - Markers (invisible, ids as attributes): HerdZones 6 (cow_field, sheep_field, pig_mud, pond_shore, barnyard, goat_orchard; Species, HerdCount), HidingSpots 20 (Cover 0..1, NearZone), PatrolAreas 5 + Waypoints 19 (AreaId, Order), Spawns (SeekerPenSpawn, SeekerRespawn, HiderSpawn1..6). Checked: no marker stands inside a solid part.
+  - Workspace/Lobby: permanent wooden deck with fence, sign, benches around the original SpawnLocation (Baseplate and SpawnLocation untouched). Opening on the north side towards the farm.
+  - ServerScriptService/Services/MapService: LoadMap/UnloadMap (map placed at Config.Maps.MapOrigin = (0, 1, -160), named Workspace.CurrentMap), SetEntranceOpen, GetHerdZones, GetHidingSpots, GetPatrolAreas, GetSpawn, GetHiderSpawns, RandomPointInBox.
+  - Config: Maps section; Debug.AutoLoadMap = "TestFarm", Debug.ShowMapMarkers = true (colored markers with id tags), Debug.MapEntranceOpen = true; Debug.ModelShowcase switched off.
+  - Verified with Play: map loads, ground at y = 1, a character walks from the lobby through the entrance into the barn; no errors.
+  - Note: calling require() on a service from the MCP execute_luau tool gives a separate copy of the module (empty state); inspect Workspace objects instead.
