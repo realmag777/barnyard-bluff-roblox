@@ -2,10 +2,14 @@
 # and exports a skinned FBX for Roblox.
 #
 # Run headless with the portable Blender:
-#   blender.exe -b --factory-startup -P tools/blender/rig_quadruped.py -- <in.glb> <out.fbx> <report.json>
+#   blender.exe -b --factory-startup -P tools/blender/rig_quadruped.py -- <in.glb> <out.fbx> <report.json> [forward]
+#   forward: auto (default), +X, -X, +Y or -Y = where the animal looks in Blender
 #
 # How it works (no AI, plain geometry):
-#   - the animal looks along -X (Tripo models do), Z is up (Blender)
+#   - Z is up (Blender); the body lies along X or Y (the longer side); the
+#     head end is the end where the highest 5 % of the vertices are (head and
+#     ears), unless the forward direction is given (2026-11-09: assuming -X
+#     made the pig walk backwards - its head was at +X)
 #   - feet = the lowest vertices; they fall into 4 groups (front/back x left/right)
 #     or 2 groups for birds -> one leg column each
 #   - leg top = the height where the horizontal cross-section suddenly grows
@@ -25,9 +29,9 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index("--") + 1:]
 SOURCE, OUTPUT, REPORT = argv[0], argv[1], argv[2]
 
-FORWARD = Vector((-1, 0, 0))          # where the animal looks
-SIDE = Vector((0, 1, 0))              # one side (which one is "left" is decided in Roblox)
+FORWARD_ARG = argv[3] if len(argv) > 3 else "auto"
 UP = Vector((0, 0, 1))
+TOP_SHARE = 0.05        # the highest 5 % of the vertices mark the head end
 
 FOOT_SHARE = 0.06       # feet = lowest 6 % of the height
 SLICE_SHARE = 0.02      # cross-section slices of 2 % of the height
@@ -60,6 +64,23 @@ for o in list(bpy.context.scene.objects):
 obj.name = "Body"
 
 verts = [v.co.copy() for v in obj.data.vertices]
+
+# Which way does the animal look? ------------------------------------------------------
+AXES = {"+X": Vector((1, 0, 0)), "-X": Vector((-1, 0, 0)), "+Y": Vector((0, 1, 0)), "-Y": Vector((0, -1, 0))}
+if FORWARD_ARG in AXES:
+    FORWARD = AXES[FORWARD_ARG]
+else:
+    span_x = max(v.x for v in verts) - min(v.x for v in verts)
+    span_y = max(v.y for v in verts) - min(v.y for v in verts)
+    axis = Vector((1, 0, 0)) if span_x >= span_y else Vector((0, 1, 0))
+    center = sum((v.dot(axis) for v in verts)) / len(verts)
+    heights = sorted(v.z for v in verts)
+    top = [v for v in verts if v.z >= heights[int(len(heights) * (1 - TOP_SHARE))]]
+    top_center = sum(v.dot(axis) for v in top) / len(top)
+    FORWARD = axis if top_center > center else -axis
+SIDE = UP.cross(FORWARD)  # one side (which one is "left" is decided in Roblox)
+print("FORWARD", tuple(FORWARD))
+
 along = [v.dot(FORWARD) for v in verts]
 side = [v.dot(SIDE) for v in verts]
 height = [v.z for v in verts]
@@ -207,6 +228,7 @@ bpy.ops.export_scene.fbx(
 )
 
 report = {
+    "forward": list(FORWARD),
     "size": {"length": L, "width": W, "height": H},
     "two_legged": two_legged,
     "legs": legs,

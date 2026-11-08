@@ -33,7 +33,7 @@ Made with `tools/tripo.mjs` (Tripo API v3, key in `.env`), files in `assets/mode
 
 | Species | Source picture | Tripo task | Roblox Model asset | Rig in the place | Credits |
 |---|---|---|---|---|---|
-| Pig | incoming/Cute Pink Pig Mascot Render.png | image_to_model 80357602-4b40-413a-a846-0c8529b61b42 (v3.1, standard texture, 15k faces) | 137208548617906 (GLB, one MeshPart + SurfaceAppearance); skinned 132972504461325 (FBX from tools/blender/rig_quadruped.py, 12 bones) | ServerStorage/Animals/PigTripo (MeshRigBuilder.BuildSkinned, legs walk); PigTripoWhole = bouncing one-mesh fallback | 30 |
+| Pig | incoming/Cute Pink Pig Mascot Render.png | image_to_model 80357602-4b40-413a-a846-0c8529b61b42 (v3.1, standard texture, 15k faces) | 137208548617906 (GLB, one MeshPart + SurfaceAppearance); skinned 86925721756625 (FBX from tools/blender/rig_quadruped.py, 12 bones, head end auto-detected; 132972504461325 was the backwards one) | ServerStorage/Animals/PigTripo (MeshRigBuilder.BuildSkinned, legs walk); PigTripoWhole = bouncing one-mesh fallback | 30 |
 
 Tried and not used: Tripo auto-rig of the pig (task f17ef207..., 25 credits, asset 75156729342260): only 3 legs got bones, and the FBX import put the colour map into NormalMap (blotchy). Studio `segment_mesh` on the pig tore holes at the seams.
 
