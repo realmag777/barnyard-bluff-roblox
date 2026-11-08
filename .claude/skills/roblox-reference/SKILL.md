@@ -34,6 +34,8 @@ Rule: never answer "where is X in Studio" or "how does API Y work" from memory. 
   - Multi-client test = **Server & Clients** in that dropdown, choose the number of clients (1–8), Play. Finish with **End Session**. (Old name "Test > Clients and Servers" is outdated.)
   - **Team Test** = collaborative test, not needed by us.
 - **Beta features**: File → Beta Features.
+- After automated tests with `StudioTestService:ExecuteRunModeAsync` / `ExecuteMultiplayerTestAsync`, Studio's Play dropdown stays on **Run** / **Server & Clients**. Then the user's Play starts without an avatar (free camera, "0 humans"). After such tests, tell the user to switch the dropdown back to **Test** (found 2026-11-08).
+- After the place was published: Ctrl+S = File → Save to Roblox; the local copy is File → Download a Copy (there is no "Save to File").
 - Studio MCP status shows as "MCP · N" in the bottom-right corner of Studio.
 
 ## 3. Studio MCP tools (what I can do directly)
