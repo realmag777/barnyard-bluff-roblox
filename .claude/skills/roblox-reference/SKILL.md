@@ -49,6 +49,9 @@ Every call needs `studio_id` from `list_roblox_studios`.
 - `script_grep` takes `query` (plain text, no regex alternation `a|b`).
 - `start_stop_play` takes `is_start` (true/false). While Play runs, the Edit datamodel is unreachable: stop Play before `multi_edit`.
 - `execute_luau` in Edit calling `StudioTestService:ExecutePlayModeAsync(args)` blocks until `EndTest`; sometimes the call returns "Target is not reachable" right away although the test runs fine: then poll the Server datamodel and read the report in `get_console_output`. Server-side `task.wait(30+)` inside `execute_luau` works for waiting on phases (shell `sleep` is blocked).
+- `require()` inside Edit-mode `execute_luau` caches a ModuleScript for the whole Studio session: after editing a tool module, `require(module:Clone())` to get the new code (2026-11-08).
+- Client-side `execute_luau` that sets `Camera.CameraType = Scriptable` is reset to Custom by the Assistant after the call: for screenshots in Play move the character (server PivotTo) and let the normal camera follow. In Edit mode Scriptable + Fixed camera works.
+- `generate_mesh` (Roblox AI, free, publishes the mesh to the account): `segmentation = "explicit"` + `partNames` (max 8, e.g. body, head, front left leg, ..., tail) gives one MeshPart per part — exactly what our rig needs; `async = true` + `wait_job_finished` for several at once. Model names are cut at 100 characters (identify by tag `Assistant-<id>`). Result faces any direction; our `ServerStorage/Tools/MeshRigBuilder` turns, scales and rigs it. First Play sessions print many harmless "Asset content representation is being generated" lines while Roblox processes new meshes.
 - Teleport tests of bot perception: put the farmer in the bot's view cone (`root.CFrame.LookVector * d`), otherwise "did not react" is correct behaviour, not a bug (2026-11-08).
 
 ## 4. Current APIs vs outdated ones

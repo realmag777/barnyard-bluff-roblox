@@ -27,6 +27,21 @@ Wired in `ReplicatedStorage/Shared/AnimalCatalog` (IconId per species).
 | Goat | 93091453263833 | icons/animal_goat.png | Cheerful Glossy Goat Mascot.png |
 | Duck | 94823195263976 | icons/animal_duck.png | Cheerful White Duck Mascot.png |
 
+## Generated 3D models (stage 11, 2026-11-08)
+
+Made with Roblox Studio's built-in AI mesh generator (`generate_mesh` through the Studio MCP, prompts from ASSET_PROMPTS.md, explicit parts), published by Studio to our account.
+Raw generations: `ServerStorage/Tools/GeneratedMeshes/Gen<Name>` (attribute `Prompt`); rigged versions built by `ServerStorage/Tools/MeshRigBuilder`:
+
+| Rig in the place | Parts | Used through |
+|---|---|---|
+| ServerStorage/Animals/ChickenMesh, DuckMesh | body, head, 2 legs, 2 wings, tail | AnimalCatalog.ModelName |
+| ServerStorage/Animals/PigMesh, SheepMesh, CowMesh, GoatMesh | body, head, 4 legs, tail | AnimalCatalog.ModelName |
+| ServerStorage/Characters/FarmerMesh1..4 (straw hat + blue; cap + green; wide hat + brown; beanie + orange) | head, torso, 2 arms, 2 legs, hat | Config.Seeker.FarmerModelPrefix = "FarmerMesh" |
+| ServerStorage/Characters/BlasterMesh (one mesh, Muzzle attachment, pivot at the handle) | body | Config.Seeker.BlasterModelName |
+
+Known published model ids: sheep 101062312620479, FarmerMesh3 80051642432905, FarmerMesh4 90753998177092.
+The part-built placeholders (Chicken ... Duck, Farmer1..4, Blaster) are still in the place; switch back by putting their names into the catalog / Config.
+
 ## UI images
 
 | Name | Asset id | Source file | Original |
