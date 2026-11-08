@@ -112,4 +112,12 @@ Leave these hooks now so this drops in without rewriting anything:
 12. Design only, then build after approval: AgentBrain (LLM agents via DeepSeek/Qwen), our own extensions such as armed chickens.
 
 ## Progress
-- (empty)
+- Stage 0 (2026-11-08) done, waiting for OK. MCP connected to Studio "Place1". Created:
+  - Folders: ServerScriptService/Server, ServerScriptService/Services (empty), ServerStorage/{Brains, Abilities, Animals, Characters, Maps} (empty), ReplicatedStorage/Shared, ReplicatedStorage/Remotes, StarterPlayerScripts/Client. ServerStorage/Agent is not created yet (design only).
+  - ReplicatedStorage/Shared/Config: all tunables (participants, round timers, seeker, abilities, score, herds, brains, perception, difficulty presets).
+  - ReplicatedStorage/Shared/AnimalCatalog: 6 species with size, walk speed, herd size, idle/move timings; sound and icon ids empty.
+  - ReplicatedStorage/Shared/Types: constant names (roles, kinds, phases, abilities, remotes) + Luau types (Participant, Intent, Perception, Brain, AbilityDefinition).
+  - ReplicatedStorage/Remotes: RequestMapVote, RequestChooseDisguise, RequestUseAbility (client->server); RoundStateChanged, RoleChanged, AbilityFeedback, RoundResults (server->client).
+  - ServerScriptService/Server/Main: setup checks, then loads every ModuleScript in Services and calls Init() then Start().
+  - StarterPlayerScripts/Client/ClientMain: checks the client sees Shared and Remotes.
+  - Verified with Play: server prints "6 species, 0 services, difficulty Normal", client prints "7/7 remotes visible".
