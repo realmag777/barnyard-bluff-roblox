@@ -46,6 +46,10 @@ Play: `get_studio_state`, `start_stop_play`, `get_console_output`, `screen_captu
 Input simulation: `character_navigation`, `user_keyboard_input`, `user_mouse_input` — use them to test controls (T taunt, LMB shoot) myself before asking the user.
 Generation (costs nothing locally but creates assets): `generate_procedural_model` (part-built models from a prompt — candidate for stage 1 placeholders), `generate_mesh`, `generate_material`, `generate_texture`.
 Every call needs `studio_id` from `list_roblox_studios`.
+- `script_grep` takes `query` (plain text, no regex alternation `a|b`).
+- `start_stop_play` takes `is_start` (true/false). While Play runs, the Edit datamodel is unreachable: stop Play before `multi_edit`.
+- `execute_luau` in Edit calling `StudioTestService:ExecutePlayModeAsync(args)` blocks until `EndTest`; sometimes the call returns "Target is not reachable" right away although the test runs fine: then poll the Server datamodel and read the report in `get_console_output`. Server-side `task.wait(30+)` inside `execute_luau` works for waiting on phases (shell `sleep` is blocked).
+- Teleport tests of bot perception: put the farmer in the bot's view cone (`root.CFrame.LookVector * d`), otherwise "did not react" is correct behaviour, not a bug (2026-11-08).
 
 ## 4. Current APIs vs outdated ones
 
