@@ -42,6 +42,16 @@ Raw generations: `ServerStorage/Tools/GeneratedMeshes/Gen<Name>` (attribute `Pro
 Known published model ids: sheep 101062312620479, FarmerMesh3 80051642432905, FarmerMesh4 90753998177092.
 The part-built placeholders (Chicken ... Duck, Farmer1..4, Blaster) are still in the place; switch back by putting their names into the catalog / Config.
 
+## Sounds (2026-11-08, ElevenLabs Sound Effects API, one pass, uploaded as Audio)
+
+| Name | Asset id | File | Used for |
+|---|---|---|---|
+| BB Chicken Taunt | 106941895246516 | sounds/chicken_taunt.mp3 | AnimalCatalog.Chicken.TauntSoundId |
+| BB Duck Taunt | 104577302342678 | sounds/duck_taunt.mp3 | AnimalCatalog.Duck.TauntSoundId |
+| BB Goat Taunt | 115650877650818 | sounds/goat_taunt.mp3 | AnimalCatalog.Goat.TauntSoundId |
+| BB Blaster Shot | 91226853765066 | sounds/blaster_shot.mp3 | Config.Effects.ShotSound |
+| BB Goo Hit | 83670650779369 | sounds/goo_hit.mp3 | Config.Effects.HitSound |
+
 ## UI images
 
 | Name | Asset id | Source file | Original |
