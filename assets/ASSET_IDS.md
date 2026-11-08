@@ -26,3 +26,9 @@ Wired in `ReplicatedStorage/Shared/AnimalCatalog` (IconId per species).
 | Cow | 96207090462942 | icons/animal_cow.png | Cute Holstein Cow Mascot.png |
 | Goat | 93091453263833 | icons/animal_goat.png | Cheerful Glossy Goat Mascot.png |
 | Duck | 94823195263976 | icons/animal_duck.png | Cheerful White Duck Mascot.png |
+
+## UI images
+
+| Name | Asset id | Source file | Original |
+|---|---|---|---|
+| Crosshair | 111996872766095 | icons/crosshair.png (faint speckles removed) | Soft 3D White Crosshair Reticle.png |
