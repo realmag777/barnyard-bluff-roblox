@@ -13,3 +13,16 @@ In the place they live in `ReplicatedStorage/Shared/AssetIds` and as MaterialVar
 | BarnPlanks | 134466906243471 | textures/barn_planks.png | Rustic Red Barn Wood Planks.png | BB_BarnPlanks (WoodPlanks, 8, regular) | barn walls and gables, coop roof |
 | Cobblestone | 125679239917479 | textures/cobblestone.png | Mossy Cobblestone Path Texture.png | BB_Cobblestone (Cobblestone, 8, regular) | barn floor, seeker pen floor |
 | PondWater | 80638734816711 | textures/pond_water.png | Sunlit Lily Pond Waters.png | BB_PondWater (Plastic, 18, organic) | pond (lily pad parts removed) |
+
+## Animal icons (disguise menu), uploaded 2026-11-08, 512 px with transparency
+
+Wired in `ReplicatedStorage/Shared/AnimalCatalog` (IconId per species).
+
+| Species | Asset id | Source file | Original |
+|---|---|---|---|
+| Chicken | 122479718474173 | icons/animal_chicken.png | Cheerful Cartoon Chicken Head.png |
+| Pig | 94082062275129 | icons/animal_pig.png | Happy Pink Pig Face Icon.png |
+| Sheep | 101376483482608 | icons/animal_sheep.png | Cheerful Fluffy Sheep Icon.png |
+| Cow | 96207090462942 | icons/animal_cow.png | Cute Holstein Cow Mascot.png |
+| Goat | 93091453263833 | icons/animal_goat.png | Cheerful Glossy Goat Mascot.png |
+| Duck | 94823195263976 | icons/animal_duck.png | Cheerful White Duck Mascot.png |
