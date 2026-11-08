@@ -1,7 +1,7 @@
 # Barnyard Bluff — learning clone of Roblox "Animal Hide and Seek"
 
 ## Context
-- Father and daughter learning Roblox development together. Local only: never publish, never touch settings that affect publishing.
+- Father and daughter learning Roblox development together. On 2026-11-08 the place was published once as a PRIVATE game (by us, File → Publish), only so that Studio MCP permissions and asset uploads work (they need a published game). Never make the game public, never change its access, visibility or settings, never publish place versions yourself — publishing is always our own action.
 - Reference game: Roblox "Animal Hide and Seek". We copy it as closely as practical so it serves as a benchmark for our own version. Our own ideas (e.g. armed chickens) come only after the clone works.
 - There are only two of us. The game must be fully playable with 2 humans + bots, 1 human + bots, and 0 humans (bot-only rounds). Real players may join or leave at any moment.
 
@@ -15,7 +15,7 @@
 7. Never delete or replace existing objects/scripts we made by hand without asking first.
 8. Do not build anything marked "design only" until we explicitly approve it.
 9. After each stage, update the "Progress" section at the bottom of this file.
-10. Assets: we put images into `assets/incoming/`. You may upload them to Roblox yourself through the Studio MCP and wire the asset ids in (allowed 2026-11-08). This permission covers our own images only; publishing the game stays forbidden.
+10. Assets: we put images into `assets/incoming/`. You may upload them to Roblox yourself through the Studio MCP (`open_cloud_invoke`, Assets API, scopes `asset:read` / `asset:write`, files from the approved folder `assets/`) and wire the asset ids in (allowed 2026-11-08). Uploads are permanent assets on our account and go through moderation; upload only our own images. Publishing or opening the game to others stays forbidden.
 
 ## Core rules
 - Flow: Lobby -> map vote -> role assignment -> Hide phase -> Seek phase -> round end + scores -> Lobby.
