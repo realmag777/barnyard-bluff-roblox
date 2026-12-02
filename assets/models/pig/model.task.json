@@ -20,8 +20,8 @@
     "enable_image_autofix": false
   },
   "output": {
-    "model_url": "https://openapi-dl.data.tripo3d.com/tcli_72d6e8079c454f1787fe12c4d4934573/20261108/80357602-4b40-413a-a846-0c8529b61b42/tripo_pbr_model_80357602-4b40-413a-a846-0c8529b61b42.glb?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV83MmQ2ZTgwNzljNDU0ZjE3ODdmZTEyYzRkNDkzNDU3My8yMDI2MTEwOC84MDM1NzYwMi00YjQwLTQxM2EtYTg0Ni0wYzg1MjliNjFiNDIvdHJpcG9fcGJyX21vZGVsXzgwMzU3NjAyLTRiNDAtNDEzYS1hODQ2LTBjODUyOWI2MWI0Mi5nbGIiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTQyNjM3Njd9fX1dfQ__&Signature=PIrj8nF~dHExXLkD77Fl6yWrvYU~-O-1iM5GPoJvJqENONZKsBhthueGpjAGKtQdtu5Y9BbmNvOtwq-u6j9t9D0FzXLpwOoRhLcBX4X0H9mwnc~LhOOPAK1CmZnREKrRgLJD8Ff0e4KurdxHUTd6v~ytdYVDAQdmK0z~XCy8oM3mu~ebAs2172WnlBZV1c~xtS0Frp6GGunC9-wlN5adBB-CMFp5Hjp6jvJOUWIgMQ6ifH~nOCtug4g69oBi5mMtDjDZNgib-zyVYt5fiF0KQUFnD2v6o7uzXk2MD0oEo2FVxdttyP5acWCMZ-UfDqWOVvitDtI~JkDDr-Q1JbydRQ__&Key-Pair-Id=K1676C64NMVM2J",
-    "rendered_image_url": "https://openapi-dl.data.tripo3d.com/tcli_72d6e8079c454f1787fe12c4d4934573/20261108/80357602-4b40-413a-a846-0c8529b61b42/legacy_mesh.webp?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9vcGVuYXBpLWRsLmRhdGEudHJpcG8zZC5jb20vdGNsaV83MmQ2ZTgwNzljNDU0ZjE3ODdmZTEyYzRkNDkzNDU3My8yMDI2MTEwOC84MDM1NzYwMi00YjQwLTQxM2EtYTg0Ni0wYzg1MjliNjFiNDIvbGVnYWN5X21lc2gud2VicCIsIkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc5NDI2Mzc2N319fV19&Signature=vhe3xpdKxwqtD71LpQZUw2oJJLU~V6O~9DNzyhEiHU1bQrm71WWJeUOjalDAMe-JEByCsbttFB2mYidqZvGrG63aWmtezJdi95DWoozrB2J8zBahCeryUzjQ965fmsbLwTcofQrg9cCL0AqQjhGRB7c3~GbF0X3OOkZDYev8v4Kbih60jCwDKbfgAMPW6WtcZmvMVdyoXY~jH-q6K71Z2YrDNZEOst~KZwhPD09vzGTmpDdgXX4koqvV9qSes4A206fmo3ud4fzli62Jj-lDGdEcXNJVjjapkVoqjttjkcEIZKSuLMW3xa3zwwtKWhT7cY0O5caf7D9-X7Osz-rGsA__&Key-Pair-Id=K1676C64NMVM2J"
+    "model_url": "(temporary Tripo download link removed; the file is next to this json)",
+    "rendered_image_url": "(temporary Tripo download link removed; the file is next to this json)"
   },
   "task_id": "80357602-4b40-413a-a846-0c8529b61b42",
   "created_at": "2026-11-08T22:34:08.253962Z",
