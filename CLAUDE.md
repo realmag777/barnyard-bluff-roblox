@@ -17,6 +17,14 @@
 9. After each stage, update the "Progress" section at the bottom of this file.
 10. Assets: we put images into `assets/incoming/`. You may upload them to Roblox yourself through the Studio MCP (`open_cloud_invoke`, Assets API, scopes `asset:read` / `asset:write`, files from the approved folder `assets/`) and wire the asset ids in (allowed 2026-11-08). Uploads are permanent assets on our account and go through moderation; upload only our own images. Publishing or opening the game to others stays forbidden.
 
+## GitHub sync (when we say «синхронизация» / «sync» / «запушь»)
+Public repo: https://github.com/realmag777/barnyard-bluff-roblox (remote `origin`, branch `master`, MIT). The place file is the source of truth; `src/` is only a text copy of its scripts.
+1. We save the place: Studio → File → Download a Copy → overwrite `Place1.rbxl` in this folder. Check it really changed: its time must be newer than the last commit (`ls -la --time-style=full-iso Place1.rbxl` vs `git log -1 --format=%ci`). If not, tell us the save did not land and repeat the steps (folder, name `Place1.rbxl`, answer "Yes" to replace).
+2. `node tools/export_place_scripts.mjs` → refreshes `src/` (no Studio needed; it reads `Place1.rbxl`).
+3. Secrets check before every push: `.env` must not be tracked (`git ls-files | grep -i env` empty); no key-like strings in the diff (`git diff --cached | grep -a -E "tsk_|Bearer |api[_-]?key *="` empty). Keys live only in `.env` (Tripo) and `~/.claude.json` (ElevenLabs).
+4. Commit (message says what changed in the game) and `git push origin master` (plus `git push origin --tags` if we tagged). Auth is the Git Credential Manager login already on this PC; there is no `gh` CLI (the repo was created through the GitHub API with `git credential fill`, never print the token).
+5. Verify: `git status -sb` shows `master...origin/master` with nothing ahead; the latest commit on GitHub (public API `/repos/realmag777/barnyard-bluff-roblox/commits?per_page=1`) is ours. Report the link.
+
 ## Core rules
 - Flow: Lobby -> map vote -> role assignment -> Hide phase -> Seek phase -> round end + scores -> Lobby.
 - Roles at round start: exactly 1 seeker, picked at random among all participants (humans and bots). Everyone else is a hider.
